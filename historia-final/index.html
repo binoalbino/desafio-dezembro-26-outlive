@@ -700,7 +700,7 @@ textarea.story{min-height:150px;}
       <p class="q-hint">Como eram seus dias, a comida, a água, o movimento.</p>
       <textarea class="story" id="p1" maxlength="700" placeholder="Antes do desafio, eu..."></textarea>
       <div class="counter"><span id="c1">0</span>/700</div>
-      <div class="err-msg" id="er1">Conta um pouquinho mais (mínimo de 60 caracteres).</div>
+      <div class="err-msg" id="er1">Conta um pouquinho mais (mínimo de 20 caracteres).</div>
     </div>
 
     <div class="card">
@@ -708,7 +708,7 @@ textarea.story{min-height:150px;}
       <p class="q-hint">Um hábito novo, uma volta, uma descoberta, um momento que ficou.</p>
       <textarea class="story" id="p2" maxlength="700" placeholder="Durante o desafio, eu percebi que..."></textarea>
       <div class="counter"><span id="c2">0</span>/700</div>
-      <div class="err-msg" id="er2">Conta um pouquinho mais (mínimo de 60 caracteres).</div>
+      <div class="err-msg" id="er2">Conta um pouquinho mais (mínimo de 20 caracteres).</div>
     </div>
 
     <div class="card">
@@ -716,7 +716,7 @@ textarea.story{min-height:150px;}
       <p class="q-hint">O que vira rotina daqui pra frente.</p>
       <textarea class="story" id="p3" maxlength="500" placeholder="Para o ano que vem, eu vou continuar..."></textarea>
       <div class="counter"><span id="c3">0</span>/500</div>
-      <div class="err-msg" id="er3">Conta um pouquinho mais (mínimo de 40 caracteres).</div>
+      <div class="err-msg" id="er3">Conta um pouquinho mais (mínimo de 20 caracteres).</div>
     </div>
 
     <div class="card">
@@ -792,9 +792,9 @@ function validate(s){
     ok = vf('telefone','erTel',v=>v.trim().length>7) && ok;
   }
   if(s===1){
-    ok = vf('p1','er1',v=>v.trim().length>=60) && ok;
-    ok = vf('p2','er2',v=>v.trim().length>=60) && ok;
-    ok = vf('p3','er3',v=>v.trim().length>=40) && ok;
+    ok = vf('p1','er1',v=>v.trim().length>=20) && ok;
+    ok = vf('p2','er2',v=>v.trim().length>=20) && ok;
+    ok = vf('p3','er3',v=>v.trim().length>=20) && ok;
     const a = document.getElementById('aceiteReg').checked && document.getElementById('aceiteImg').checked;
     showErr('erAceite',!a); if(!a) ok=false;
   }
