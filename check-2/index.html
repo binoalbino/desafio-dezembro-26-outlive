@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Check-in 2 · Desafio Dezembro em Dia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&display=swap">
+
+<style>
+/* ================================================================
+   OUTLIVE · Desafio Dezembro em Dia · Check-in Form
+   Paleta: azul #001839 · teal #3fb5ba · laranja #e97c24 · branco #fff
+================================================================ */
+:root {
+  --navy:        #001839;
+  --navy-mid:    #002B5C;
+  --teal:        #3fb5ba;
+  --teal-light:  #d0eef0;
+  --teal-pale:   #eaf6f7;
+  --orange:      #e97c24;
+  --orange-light:#fdf0e6;
+  --fg:          #111827;
+  --fg-mid:      #374151;
+  --fg-muted:    #6B7280;
+  --border:      #d1dae6;
+  --bg:          #ffffff;
+  --card:        #f9fbfc;
+  --danger:      #C0392B;
+  --radius:      14px;
+  --radius-sm:   9px;
+  color-scheme:  light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:        #3fb5ba;
+    --navy-mid:    #5acfd4;
+    --teal:        #3fb5ba;
+    --teal-light:  #0d2f31;
+    --teal-pale:   #071a1b;
+    --orange:      #f0924a;
+    --orange-light:#2a1700;
+    --fg:          #f0f4f8;
+    --fg-mid:      #bcc8d8;
+    --fg-muted:    #7a90a8;
+    --border:      #1a2d44;
+    --bg:          #060e1a;
+    --card:        #0c1829;
+    --danger:      #E74C3C;
+    color-scheme:  dark;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:        #3fb5ba;
+  --navy-mid:    #5acfd4;
+  --teal:        #3fb5ba;
+  --teal-light:  #0d2f31;
+  --teal-pale:   #071a1b;
+  --orange:      #f0924a;
+  --orange-light:#2a1700;
+  --fg:          #f0f4f8;
+  --fg-mid:      #bcc8d8;
+  --fg-muted:    #7a90a8;
+  --border:      #1a2d44;
+  --bg:          #060e1a;
+  --card:        #0c1829;
+  --danger:      #E74C3C;
+  color-scheme:  dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding-left:  max(0px, env(safe-area-inset-left,  0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+}
+
+/* ======================= HERO ======================= */
+.hero {
+  background: #001839;
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 36px);
+  padding-bottom: 0;
+  padding-left:  max(24px, env(safe-area-inset-left,  0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Imagem de fundo do hero — foto do prato / nutrientes */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-bg-url);
+  background-size: cover;
+  background-position: center top;
+  opacity: 1;
+}
+
+/* Gradiente sobre a imagem */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,24,57,0) 0%, rgba(0,24,57,0.1) 35%, rgba(0,24,57,0.93) 80%, #001839 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 28px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+.hero-logo {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-logo::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--teal);
+  border-radius: 2px;
+}
+
+.hero h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(28px, 7vw, 38px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  margin: 0 0 4px;
+  color: #fff;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-teal  { background: rgba(63,181,186,0.2); border: 1px solid rgba(63,181,186,0.5); color: var(--teal); }
+.badge-orange{ background: rgba(233,124,36,0.2); border: 1px solid rgba(233,124,36,0.5); color: var(--orange); }
+.badge-white { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); }
+
+/* Faixa da semana */
+.hero-week-bar {
+  background: var(--teal);
+  margin-left: calc(-1 * max(24px, env(safe-area-inset-left,  0px)));
+  margin-right: calc(-1 * max(24px, env(safe-area-inset-right, 0px)));
+  padding: 10px max(24px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-week-bar-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0,24,57,0.7);
+}
+
+.hero-week-bar-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #001839;
+}
+
+/* ======================= WRAP ======================= */
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-left:  max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ======================= PROGRESS ======================= */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0 4px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  background: var(--border);
+  border-radius: 99px;
+  height: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--teal);
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+.progress-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+/* ======================= SCREENS ======================= */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ======================= CARD ======================= */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 14px;
+  letter-spacing: -0.1px;
+}
+
+/* ======================= CONCURSO BOX ======================= */
+.concurso-box {
+  background: linear-gradient(135deg, var(--navy) 0%, #002B5C 100%);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0 10px;
+  color: #fff;
+}
+
+.concurso-box-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+.concurso-box-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+
+.concurso-box-title em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+.concurso-box p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ======================= INFO BOX ======================= */
+.info-box {
+  background: var(--teal-pale);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--fg-mid);
+  margin: 16px 0 10px;
+  line-height: 1.55;
+}
+
+/* ======================= FORM ======================= */
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--fg);
+  outline: none;
+  display: block;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-light);
+}
+
+input.error, textarea.error {
+  border-color: var(--danger);
+}
+
+textarea { resize: vertical; min-height: 100px; }
+
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+
+/* ======================= EMOJI PICKER ======================= */
+.picker-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.emoji-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.emoji-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--fg-mid);
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+  line-height: 1.3;
+}
+
+.emoji-opt:hover { border-color: var(--teal); }
+.emoji-opt.selected {
+  border-color: var(--teal);
+  background: var(--teal-light);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.emoji-opt .em { font-size: 18px; line-height: 1; flex-shrink: 0; }
+
+/* ======================= MISSAO PICKER ======================= */
+.missao-picker { display: flex; flex-direction: column; gap: 8px; }
+
+.missao-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--fg-mid);
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.missao-opt:hover { border-color: var(--orange); }
+.missao-opt.selected {
+  border-color: var(--orange);
+  background: var(--orange-light);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.missao-opt .em { font-size: 18px; flex-shrink: 0; }
+
+/* ======================= UPLOAD ======================= */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px 16px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  background: var(--bg);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-zone:hover, .upload-zone.drag {
+  border-color: var(--teal);
+  background: var(--teal-pale);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.upload-hint { font-size: 13px; color: var(--fg-muted); }
+.upload-hint strong { color: var(--teal); }
+.upload-name { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--teal); display: none; }
+.upload-preview {
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  display: none;
+  width: 100%;
+}
+
+/* ======================= ERRO ======================= */
+.err-msg {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+}
+.err-msg.show { display: block; }
+
+/* ======================= BUTTONS ======================= */
+.btn {
+  display: block;
+  width: 100%;
+  background: var(--teal);
+  color: #001839;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 15px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.01em;
+  margin-top: 18px;
+}
+.btn:hover { background: #35a0a5; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--fg-muted);
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+
+/* ======================= SUBMIT STATUS ======================= */
+.submit-status {
+  text-align: center;
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+.loader {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0,24,57,0.25);
+  border-top-color: #001839;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ======================= SUCCESS ======================= */
+.success-screen {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.success-mark {
+  width: 72px;
+  height: 72px;
+  background: var(--teal-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 36px;
+}
+
+.success-screen h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--navy);
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.success-screen h2 em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+.success-screen p {
+  color: var(--fg-mid);
+  font-size: 14px;
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.success-concurso {
+  background: var(--teal-pale);
+  border: 1px solid var(--teal-light);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 20px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--fg-mid);
+  line-height: 1.55;
+}
+
+.success-concurso strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ======================= WEBHOOK ADMIN ======================= */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---- hero com imagem inteira no topo ---- */
+.hero{padding:0 24px;min-height:0;display:block;}
+.hero-bg{position:relative;inset:auto;margin:0 -24px;width:calc(100% + 48px);aspect-ratio:var(--ar,1.54);background-size:cover;background-position:center;opacity:1;}
+.hero-bg::after{background:linear-gradient(to bottom,rgba(0,24,57,0) 0%,rgba(0,24,57,0) 55%,#001839 100%);}
+.hero-inner{margin-top:-34px;padding-bottom:22px;}
+
+/* ---- desktop: hero com largura contida ---- */
+@media (min-width:640px){
+  .hero{padding:0;}
+  .hero-bg{max-width:480px;width:100%;margin:0 auto;}
+  .hero-inner{max-width:480px;margin:-34px auto 0;padding:0 24px 22px;}
+  .hero-week-bar{margin:0;padding:10px calc(50% - 240px + 24px);}
+}
+</style>
+
+<!-- CHECK-IN CONFIG -->
+<script>
+  const CHECKIN_NUM = 2;
+
+  const CFG = {
+    1: {
+      label:        'Check-in 1',
+      data:         '08/12',
+      prazo:        '13/12',
+      semana:       'Semana 1',
+      temaWeek:     'Nutrientes em dia',
+      emoji:        '🌿',
+      heroText:     ['Dezembro', '<em>em Dia</em>'],
+      heroSub:      '21 dias de rotina. 07 a 27 de dezembro.',
+      instrucao:    'Tira uma foto da sua rotina de hoje: o prato, a garrafa, o treino, a mesa do café. Essa é a sua foto de partida. No check-in final você vai comparar com ela.',
+      fotoLabel:    '📸 Sua rotina hoje',
+      missaoLabel:  null,
+      missaoOpts:   null,
+      historia:     false,
+      successTitle: ['Partida', 'registrada!'],
+      successMsg:   'Sua foto de partida foi enviada. Guarda ela — no final a comparação conta a história. 💚',
+      successNote:  'Envie sua história depois do check-in final (28 a 30/12) para concorrer ao prêmio.',
+    },
+    2: {
+      label:        'Check-in 2',
+      data:         '18/12',
+      prazo:        '20/12',
+      semana:       'Semana 2',
+      temaWeek:     'Mais movimento',
+      emoji:        '🏃',
+      heroText:     ['seu movimento', '<em>da semana</em>'],
+      heroSub:      'Check-in 2 · 18 a 20/12',
+      instrucao:    'Tira uma foto do seu movimento favorito da semana. Na academia, na rua, na escada do trabalho. Qualquer 20 minutos valem.',
+      fotoLabel:    '📸 Seu movimento da semana',
+      missaoLabel:  'Missão da semana 1: você cumpriu?',
+      missaoOpts:   [
+        { val: '7', em: '🌟', txt: 'Todos os 7 dias' },
+        { val: '4-6', em: '💪', txt: '4 a 6 dias' },
+        { val: '1-3', em: '🌱', txt: '1 a 3 dias' },
+        { val: '0', em: '😬', txt: 'Não consegui dessa vez' },
+      ],
+      historia:     false,
+      successTitle: ['Movimento', '<em>registrado!</em>'],
+      successMsg:   'Falta só o check-in final, em 27/12. Continue com os 4 do dia! 💚',
+      successNote:  'Quem faz os 3 check-ins pode enviar a história de 28 a 30/12 para concorrer.',
+    },
+    3: {
+      label:        'Check-in Final',
+      data:         '27/12',
+      prazo:        '30/12',
+      semana:       'Semana 3',
+      temaWeek:     'Festa sem zerar',
+      emoji:        '🏁',
+      heroText:     ['compare com', '<em>o dia 8</em>'],
+      heroSub:      'Check-in Final · 27 a 30/12',
+      instrucao:    'Tira a foto da sua rotina de hoje. Lembra da foto do check-in 1? Coloca as duas lado a lado e veja o que mudou.',
+      fotoLabel:    '📸 Sua rotina hoje (dia 21)',
+      missaoLabel:  'Missões das semanas 2 e 3: você cumpriu?',
+      missaoOpts:   [
+        { val: 'ambas', em: '✅', txt: 'Cumpri as duas' },
+        { val: 'semana2', em: '💪', txt: 'Só a semana 2' },
+        { val: 'semana3', em: '🌿', txt: 'Só a semana 3' },
+        { val: 'nenhuma', em: '😬', txt: 'Não consegui' },
+      ],
+      historia:     false,
+      successTitle: ['21 dias', '<em>concluídos!</em>'],
+      successMsg:   'Parabéns por chegar até aqui. O link para enviar sua história chega amanhã, 28/12. 💚',
+      successNote:  'Envie sua história de 28 a 30/12 pelo link que vai chegar no grupo para concorrer ao prêmio.',
+    },
+  }[CHECKIN_NUM];
+
+  /* Imagens de fundo por check-in (Unsplash — estilo Outlive) */
+  const HERO_IMGS = {
+    1: 'url("../assets/hero-prato.jpg")',
+    2: 'url("../assets/hero-prato.jpg")',
+    3: 'url("../assets/hero-mar.jpg")',
+  };
+  const HERO_AR = {1:1.542, 2:1.542, 3:1.840};
+</script>
+
+</head>
+<body>
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-inner">
+    <div class="hero-logo">outlive</div>
+    <div class="hero-eyebrow">Desafio Dezembro em Dia · <span id="heroCheckinLabel"></span></div>
+    <h1 id="heroH1"></h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <div class="hero-badges" id="heroBadges"></div>
+  </div>
+  <div class="hero-week-bar" id="weekBar">
+    <div>
+      <div class="hero-week-bar-label" id="weekLabel"></div>
+      <div class="hero-week-bar-title" id="weekTitle"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="progress-label" id="progressLabel">Passo 1 de 2</div>
+  </div>
+
+  <!-- =======================================================
+       TELA 0 — DADOS PESSOAIS
+  ======================================================= -->
+  <div class="screen active" id="screen0">
+
+    <div class="concurso-box">
+      <div class="concurso-box-label">Concurso cultural</div>
+      <div class="concurso-box-title">Minha história <em>de dezembro</em> ✍️</div>
+      <p>Faça os 3 check-ins no prazo e envie sua história de 28 a 30/12 para concorrer ao kit de prêmios.<br>Cada check-in é um capítulo da sua história.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">👤 Seus dados</div>
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Seu nome completo">
+        <div class="err-msg" id="erNome">Por favor, informe seu nome.</div>
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seuemail@exemplo.com">
+        <div class="err-msg" id="erEmail">Informe um e-mail válido.</div>
+      </div>
+      <div class="field">
+        <label for="telefone">WhatsApp</label>
+        <input type="tel" id="telefone" placeholder="(11) 99999-9999">
+        <div class="err-msg" id="erTel">Informe seu número do WhatsApp.</div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="goNext(0)">Continuar →</button>
+  </div>
+
+  <!-- =======================================================
+       TELA 1 — CHECK-IN
+  ======================================================= -->
+  <div class="screen" id="screen1">
+
+    <div class="info-box" id="instrucaoBox"></div>
+
+    <!-- Upload foto -->
+    <div class="card">
+      <div class="card-title" id="cardFotoTitle">📸 Foto do seu dia</div>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fotoInput" accept="image/*" onchange="handleUpload(this)">
+        <span class="upload-icon" id="uploadEmoji">📷</span>
+        <div class="upload-hint">Toca aqui para <strong>enviar a foto</strong></div>
+        <div class="upload-name" id="uploadName"></div>
+        <img class="upload-preview" id="uploadPreview" alt="Preview">
+      </div>
+      <div class="err-msg" id="erFoto" style="margin-top:8px;">Adicione uma foto para enviar.</div>
+    </div>
+
+    <!-- Quantos dos 4 -->
+    <div class="card">
+      <div class="picker-label">⚡ Quantos dos 4 você fez hoje?</div>
+      <div class="emoji-picker" id="picker4">
+        <div class="emoji-opt" data-val="4" onclick="pickOpt(this,'picker4')"><span class="em">✅</span>Fiz os 4</div>
+        <div class="emoji-opt" data-val="3" onclick="pickOpt(this,'picker4')"><span class="em">⚡</span>Fiz 3</div>
+        <div class="emoji-opt" data-val="2" onclick="pickOpt(this,'picker4')"><span class="em">💪</span>Fiz 2</div>
+        <div class="emoji-opt" data-val="1" onclick="pickOpt(this,'picker4')"><span class="em">🌱</span>Começando</div>
+      </div>
+      <div class="err-msg" id="erPick4">Selecione uma opção.</div>
+    </div>
+
+    <!-- Frase do dia -->
+    <div class="card">
+      <div class="card-title">✍️ Uma frase sobre o seu dia</div>
+      <div class="field">
+        <textarea id="frase" placeholder="Como foi hoje? Uma linha já basta." maxlength="300" rows="3"></textarea>
+        <div class="err-msg" id="erFrase">Escreve uma frase, pode ser curta.</div>
+      </div>
+    </div>
+
+    <!-- Missão da semana (check-ins 2 e 3) -->
+    <div class="card" id="cardMissao" hidden>
+      <div class="card-title" id="missaoTitle">Missão da semana</div>
+      <div class="missao-picker" id="pickerMissao"></div>
+      <div class="err-msg" id="erMissao">Selecione uma opção.</div>
+    </div>
+
+    <button class="btn" id="submitBtn" onclick="submitForm()">Enviar check-in 💚</button>
+    <div class="submit-status" id="submitStatus"></div>
+    <button class="btn btn-ghost" onclick="goBack(1)">← Voltar</button>
+  </div>
+
+  <!-- =======================================================
+       TELA 2 — SUCESSO
+  ======================================================= -->
+  <div class="screen" id="screen2">
+    <div class="success-screen">
+      <div class="success-mark">💚</div>
+      <h2 id="successTitle">Check-in <em>enviado!</em></h2>
+      <p id="successMsg">Registramos sua participação.</p>
+      <div class="success-concurso" id="successConcurso">
+        <strong>Concurso cultural</strong>
+        <span id="successNote"></span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+
+<script>
+/* ================================================================
+   INIT
+================================================================ */
+const PAGINA = 'check-2';
+
+// Hero
+if (CHECKIN_NUM !== 3) document.querySelector('.hero-logo').style.display = 'none';
+document.getElementById('heroBg').style.setProperty('--hero-bg-url', HERO_IMGS[CHECKIN_NUM]);
+document.getElementById('heroBg').style.setProperty('--ar', HERO_AR[CHECKIN_NUM]);
+document.getElementById('heroBg').style.backgroundImage = HERO_IMGS[CHECKIN_NUM];
+document.getElementById('heroCheckinLabel').textContent = CFG.label;
+document.getElementById('heroH1').innerHTML = CFG.heroText.join('<br>');
+document.getElementById('heroSub').textContent = CFG.heroSub;
+document.getElementById('weekLabel').textContent = CFG.semana;
+document.getElementById('weekTitle').textContent = CFG.temaWeek;
+
+// Badges
+const bd = document.getElementById('heroBadges');
+bd.innerHTML = `
+  <span class="badge badge-teal">✅ ${CFG.data}</span>
+  <span class="badge badge-orange">⏳ até ${CFG.prazo}</span>
+  <span class="badge badge-white">${CFG.emoji} ${CFG.temaWeek}</span>
+`;
+
+// Conteúdo do check-in
+document.getElementById('instrucaoBox').textContent = CFG.instrucao;
+document.getElementById('cardFotoTitle').textContent = CFG.fotoLabel;
+document.getElementById('uploadEmoji').textContent = CFG.emoji;
+
+// Missão semanal
+if (CFG.missaoLabel && CFG.missaoOpts) {
+  document.getElementById('cardMissao').hidden = false;
+  document.getElementById('missaoTitle').textContent = '🎯 ' + CFG.missaoLabel;
+  const pm = document.getElementById('pickerMissao');
+  CFG.missaoOpts.forEach(o => {
+    const d = document.createElement('div');
+    d.className = 'missao-opt';
+    d.dataset.val = o.val;
+    d.onclick = function(){ pickMissao(this); };
+    d.innerHTML = `<span class="em">${o.em}</span>${o.txt}`;
+    pm.appendChild(d);
+  });
+}
+
+// Success
+document.getElementById('successTitle').innerHTML = CFG.successTitle.join('<br>');
+document.getElementById('successMsg').textContent = CFG.successMsg;
+document.getElementById('successNote').textContent = CFG.successNote;
+
+/* ================================================================
+   NAVEGAÇÃO
+================================================================ */
+let currentScreen = 0;
+
+function setScreen(n) {
+  document.querySelectorAll('.screen').forEach((s, i) => s.classList.toggle('active', i === n));
+  const pct = Math.round((n / 2) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent =
+    n === 2 ? 'Concluído!' : 'Passo ' + (n + 1) + ' de 2';
+  currentScreen = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNext(from) { if (validate(from)) setScreen(from + 1); }
+function goBack(from) { setScreen(from - 1); }
+
+/* ================================================================
+   VALIDAÇÃO
+================================================================ */
+function validate(screen) {
+  let ok = true;
+  if (screen === 0) {
+    ok = vf('nome',     'erNome',  v => v.trim().length > 1) && ok;
+    ok = vf('email',    'erEmail', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) && ok;
+    ok = vf('telefone', 'erTel',   v => v.trim().length > 7) && ok;
+  }
+  if (screen === 1) {
+    const hasF = document.getElementById('fotoInput').files.length > 0;
+    showErr('erFoto', !hasF); if (!hasF) ok = false;
+    const hasPick = document.querySelector('#picker4 .selected');
+    showErr('erPick4', !hasPick); if (!hasPick) ok = false;
+    ok = vf('frase', 'erFrase', v => v.trim().length > 2) && ok;
+    if (CFG.missaoLabel) {
+      const hasMissao = document.querySelector('#pickerMissao .selected');
+      showErr('erMissao', !hasMissao); if (!hasMissao) ok = false;
+    }
+  }
+  return ok;
+}
+
+function vf(id, errId, fn) {
+  const val = document.getElementById(id).value;
+  const valid = fn(val);
+  document.getElementById(id).classList.toggle('error', !valid);
+  showErr(errId, !valid);
+  return valid;
+}
+
+function showErr(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('show', show);
+}
+
+/* ================================================================
+   PICKERS
+================================================================ */
+function pickOpt(el, pickerId) {
+  document.querySelectorAll('#' + pickerId + ' .emoji-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  showErr('erPick4', false);
+}
+
+function pickMissao(el) {
+  document.querySelectorAll('#pickerMissao .missao-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  showErr('erMissao', false);
+}
+
+/* ================================================================
+   UPLOAD
+================================================================ */
+function handleUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const prev = document.getElementById('uploadPreview');
+  const name = document.getElementById('uploadName');
+  const reader = new FileReader();
+  reader.onload = e => {
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+    name.textContent = file.name;
+    name.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+  document.getElementById('uploadZone').style.borderColor = 'var(--teal)';
+  showErr('erFoto', false);
+}
+
+const zone = document.getElementById('uploadZone');
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+zone.addEventListener('drop', e => {
+  e.preventDefault(); zone.classList.remove('drag');
+  const fi = zone.querySelector('input[type="file"]');
+  fi.files = e.dataTransfer.files;
+  fi.dispatchEvent(new Event('change'));
+});
+
+
+const WEBHOOK_URL = 'https://n8n.lamarketing.com.br/webhook/dezembro-em-dia-outlive-2026';
+
+function textoSelecionado(sel){ const el=document.querySelector(sel); return el ? el.textContent.trim() : ''; }
+
+async function enviarParaWebhook(fd){
+  const ctrl = new AbortController();
+  const t = setTimeout(()=>ctrl.abort(), 90000);
+  try{
+    const res = await fetch(WEBHOOK_URL, { method:'POST', body: fd, signal: ctrl.signal });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+  } finally { clearTimeout(t); }
+}
+
+/* Reduz a foto (lado maior 1600px, JPEG) para o envio ser rápido no celular */
+async function prepararFoto(file){
+  try{
+    if(!file.type || file.type.indexOf('image/') !== 0) return file;
+    const bmp = await createImageBitmap(file, { imageOrientation:'from-image' });
+    const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width*sc); c.height = Math.round(bmp.height*sc);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    if(blob && blob.size < file.size){
+      return new File([blob], (file.name.replace(/\.[^.]+$/,'') || 'foto') + '.jpg', { type:'image/jpeg' });
+    }
+  }catch(e){}
+  return file;
+}
+
+/* ================================================================
+   SUBMIT
+================================================================ */
+async function submitForm() {
+  if (!validate(1)) return;
+
+  const btn    = document.getElementById('submitBtn');
+  const status = document.getElementById('submitStatus');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span> Enviando...';
+  status.textContent = 'Preparando a foto...';
+
+  try {
+    const original = document.getElementById('fotoInput').files[0];
+    const foto = await prepararFoto(original);
+
+    const fd = new FormData();
+    fd.append('desafio',      'Dezembro em Dia 2026');
+    fd.append('tipo',         'checkin');
+    fd.append('pagina',       PAGINA);
+    fd.append('checkin',      String(CHECKIN_NUM));
+    fd.append('checkin_nome', CFG.label);
+    fd.append('data_checkin', { 1:'08/12/2026', 2:'18/12/2026', 3:'27/12/2026' }[CHECKIN_NUM]);
+    fd.append('enviado_em',   new Date().toISOString());
+    fd.append('nome',         document.getElementById('nome').value.trim());
+    fd.append('email',        document.getElementById('email').value.trim());
+    fd.append('telefone',     document.getElementById('telefone').value.trim());
+    fd.append('quatro_do_dia',       (document.querySelector('#picker4 .selected') || {dataset:{}}).dataset.val || '');
+    fd.append('quatro_do_dia_texto', textoSelecionado('#picker4 .selected'));
+    fd.append('frase',        document.getElementById('frase').value.trim());
+    if (CFG.missaoLabel) {
+      fd.append('missao_pergunta',    CFG.missaoLabel);
+      fd.append('missao_semana',      (document.querySelector('#pickerMissao .selected') || {dataset:{}}).dataset.val || '');
+      fd.append('missao_semana_texto', textoSelecionado('#pickerMissao .selected'));
+    }
+    fd.append('foto_nome_original', original.name);
+    fd.append('foto_tamanho_original_bytes', String(original.size));
+    fd.append('foto', foto, foto.name);
+    fd.append('pagina_url',   location.href);
+    fd.append('user_agent',   navigator.userAgent);
+
+    status.textContent = 'Enviando...';
+    await enviarParaWebhook(fd);
+    setScreen(2);
+  } catch(err) {
+    console.error('[Check-in ' + CHECKIN_NUM + '] Erro:', err);
+    status.textContent = 'Algo deu errado no envio. Confira a internet e tente de novo.';
+    btn.disabled = false;
+    btn.innerHTML = 'Tentar novamente';
+  }
+}
+
+setScreen(0);
+</script>
+
+</body>
+</html>
