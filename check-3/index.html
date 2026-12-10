@@ -625,6 +625,10 @@ textarea { resize: vertical; min-height: 100px; }
   .hero-inner{max-width:480px;margin:-34px auto 0;padding:0 24px 22px;}
   .hero-week-bar{margin:0;padding:10px calc(50% - 240px + 24px);}
 }
+
+.send-alert{display:none;margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff4e8;border:1.5px solid #e97c24;color:#7a3a05;font-size:14px;line-height:1.5;text-align:left}
+.send-alert.show{display:block}
+.send-alert strong{display:block;color:#001839;font-size:15px;margin-bottom:2px}
 </style>
 
 <!-- CHECK-IN CONFIG -->
@@ -647,7 +651,7 @@ textarea { resize: vertical; min-height: 100px; }
       missaoOpts:   null,
       historia:     false,
       successTitle: ['Partida', 'registrada!'],
-      successMsg:   'Sua foto de partida foi enviada. Guarda ela — no final a comparação conta a história. 💚',
+      successMsg:   'Sua foto de partida foi enviada. Guarda ela, porque no final a comparação conta a história. 💚',
       successNote:  'Envie sua história depois do check-in final (28 a 30/12) para concorrer ao prêmio.',
     },
     2: {
@@ -817,6 +821,7 @@ textarea { resize: vertical; min-height: 100px; }
     </div>
 
     <button class="btn" id="submitBtn" onclick="submitForm()">Enviar check-in 💚</button>
+    <div class="send-alert" id="sendAlert" role="alert" aria-live="assertive"></div>
     <div class="submit-status" id="submitStatus"></div>
     <button class="btn btn-ghost" onclick="goBack(1)">← Voltar</button>
   </div>
@@ -994,6 +999,23 @@ const WEBHOOK_URL = 'https://n8n.lamarketing.com.br/webhook/dezembro-em-dia-outl
 
 function textoSelecionado(sel){ const el=document.querySelector(sel); return el ? el.textContent.trim() : ''; }
 
+
+function mostrarErroEnvio(err){
+  const el = document.getElementById('sendAlert');
+  if(!el) return;
+  const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+  const msg = offline
+    ? '<strong>Você está sem internet.</strong>Conecte-se e toque em "Tentar novamente". Suas respostas continuam preenchidas.'
+    : '<strong>Não conseguimos receber seu envio agora.</strong>Nosso sistema está instável neste momento. Suas respostas continuam preenchidas: aguarde alguns minutos e toque em "Tentar novamente". Se o problema continuar, tente mais tarde.';
+  el.innerHTML = msg;
+  el.classList.add('show');
+  try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+}
+function limparErroEnvio(){
+  const el = document.getElementById('sendAlert');
+  if(el){ el.classList.remove('show'); el.innerHTML=''; }
+}
+
 async function enviarParaWebhook(fd){
   const ctrl = new AbortController();
   const t = setTimeout(()=>ctrl.abort(), 90000);
@@ -1028,6 +1050,7 @@ async function submitForm() {
 
   const btn    = document.getElementById('submitBtn');
   const status = document.getElementById('submitStatus');
+  limparErroEnvio();
   btn.disabled = true;
   btn.innerHTML = '<span class="loader"></span> Enviando...';
   status.textContent = 'Preparando a foto...';
@@ -1066,7 +1089,8 @@ async function submitForm() {
     setScreen(2);
   } catch(err) {
     console.error('[Check-in ' + CHECKIN_NUM + '] Erro:', err);
-    status.textContent = 'Algo deu errado no envio. Confira a internet e tente de novo.';
+    status.textContent = '';
+    mostrarErroEnvio(err);
     btn.disabled = false;
     btn.innerHTML = 'Tentar novamente';
   }
