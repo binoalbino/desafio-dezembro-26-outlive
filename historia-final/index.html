@@ -636,6 +636,10 @@ textarea.story{min-height:150px;}
   .hero-inner{max-width:480px;margin:-34px auto 0;padding:0 24px 22px;}
   .hero-week-bar{margin:0;padding:10px calc(50% - 240px + 24px);}
 }
+
+.send-alert{display:none;margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff4e8;border:1.5px solid #e97c24;color:#7a3a05;font-size:14px;line-height:1.5;text-align:left}
+.send-alert.show{display:block}
+.send-alert strong{display:block;color:#001839;font-size:15px;margin-bottom:2px}
 </style>
 
 
@@ -726,6 +730,7 @@ textarea.story{min-height:150px;}
     </div>
 
     <button class="btn" id="submitBtn" onclick="submitForm()">Enviar minha história 💚</button>
+    <div class="send-alert" id="sendAlert" role="alert" aria-live="assertive"></div>
     <div class="submit-status" id="submitStatus"></div>
     <button class="btn btn-ghost" onclick="goBack(1)">← Voltar</button>
   </div>
@@ -806,6 +811,23 @@ const WEBHOOK_URL = 'https://n8n.lamarketing.com.br/webhook/dezembro-em-dia-outl
 
 function textoSelecionado(sel){ const el=document.querySelector(sel); return el ? el.textContent.trim() : ''; }
 
+
+function mostrarErroEnvio(err){
+  const el = document.getElementById('sendAlert');
+  if(!el) return;
+  const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+  const msg = offline
+    ? '<strong>Você está sem internet.</strong>Conecte-se e toque em "Tentar novamente". Suas respostas continuam preenchidas.'
+    : '<strong>Não conseguimos receber seu envio agora.</strong>Nosso sistema está instável neste momento. Suas respostas continuam preenchidas: aguarde alguns minutos e toque em "Tentar novamente". Se o problema continuar, tente mais tarde.';
+  el.innerHTML = msg;
+  el.classList.add('show');
+  try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
+}
+function limparErroEnvio(){
+  const el = document.getElementById('sendAlert');
+  if(el){ el.classList.remove('show'); el.innerHTML=''; }
+}
+
 async function enviarParaWebhook(fd){
   const ctrl = new AbortController();
   const t = setTimeout(()=>ctrl.abort(), 90000);
@@ -818,7 +840,7 @@ async function enviarParaWebhook(fd){
 async function submitForm(){
   if(!validate(1)) return;
   const btn=document.getElementById('submitBtn'), st=document.getElementById('submitStatus');
-  btn.disabled=true; btn.innerHTML='<span class="loader"></span> Enviando...'; st.textContent='';
+  limparErroEnvio(); btn.disabled=true; btn.innerHTML='<span class="loader"></span> Enviando...'; st.textContent='';
   try{
     const fd = new FormData();
     fd.append('desafio', 'Dezembro em Dia 2026');
@@ -843,7 +865,8 @@ async function submitForm(){
     setScreen(2);
   }catch(err){
     console.error('[Historia] Erro:',err);
-    st.textContent='Algo deu errado no envio. Confira a internet e tente de novo.';
+    st.textContent='';
+    mostrarErroEnvio(err);
     btn.disabled=false; btn.innerHTML='Tentar novamente';
   }
 }
